@@ -82,6 +82,10 @@ project.ext.react = [
     enableHermes: true,  // clean and rebuild if changing
 ]
 
+// Provide hermesEnabled flag expected by some libraries (e.g., Reanimated)
+def hermesEnabled = project.ext.react.get("enableHermes", false)
+project.ext.set("hermesEnabled", hermesEnabled)
+
 apply from: "../../node_modules/react-native/react.gradle"
 
 /**
